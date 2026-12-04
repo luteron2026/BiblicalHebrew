@@ -8,6 +8,7 @@ const DEFAULTS = {
     showTranslit: false,     // transliteration on the card front
     theme: 'system',
     audio: true,
+    voice: '',               // preferred Hebrew voice name ('' = best available)
     deckPos: 'all',          // which words SRS introduces as new cards
     deckLang: 'hebrew',
     includeNames: false,

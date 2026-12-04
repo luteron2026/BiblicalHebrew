@@ -16,7 +16,7 @@ A free Biblical Hebrew study app that runs entirely in the browser and installs 
 - **Verb stems**: full strong-verb paradigms for Qal, Niphal, Piel, Pual, Hiphil, Hophal, Hithpael with diagnostics, a principal-parts overview, and 10 weak-verb classes (I-Guttural, III-He, Hollow, Geminate…) built from the most frequent forms actually attested in the Bible.
 - **Suffix charts**: singular, plural and feminine nouns, the object marker, and 10 prepositions, plus the independent pronouns.
 - **Progress**: how much of the Hebrew Bible's text you can recognise, an activity heatmap, reviews per day, and quiz bests.
-- **Extras**: pronunciation via your device's Hebrew voice (built in on iPhone; on Android install a Hebrew text-to-speech voice; turn off silent mode on iPhone), light/dark themes, a daily reminder you add to your calendar, and export/import of progress to move between devices.
+- **Extras**: pronunciation via your device's Hebrew voice (built in on iPhone, turn off silent mode; on Android install a Hebrew text-to-speech voice; on a computer, Microsoft Edge has Hebrew voices built in, while Chrome and Firefox need a Hebrew voice added to Windows or macOS — the app explains how when none is found), light/dark themes, a daily reminder you add to your calendar, and export/import of progress to move between devices.
 
 ## Publish it with GitHub Pages
 

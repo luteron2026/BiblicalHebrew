@@ -180,7 +180,7 @@ function renderLesson(root, id) {
       ls.querySelector('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><h3>${ok ? 'Correct' : 'Not quite'}</h3><p>${q.explain}</p></div>
         <div class="sticky-next"><button class="btn primary" id="nx">${i + 1 < qs.length ? 'Next' : 'Finish'} ${ICON.right}</button></div>`;
       ls.querySelector('#nx').onclick = () => { i++; i < qs.length ? show() : finish(); };
-      if (q.say && canSpeak() && ok) speak(q.say);
+      if (q.say && canSpeak() && ok) speak(q.say, { quiet: true });
       requestAnimationFrame(() => ls.querySelector('.sticky-next').scrollIntoView({ block: 'end', behavior: 'smooth' }));
     }
     function finish() {
