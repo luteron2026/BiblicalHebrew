@@ -1,5 +1,6 @@
 // Shared rendering of a vocabulary card's faces.
 import { D, POS_LABEL, STEM_LABEL, loadExamples } from '../data.js';
+import { term } from '../glossary.js';
 import { esc, ICON } from '../ui.js';
 import { canSpeak, speak } from '../speech.js';
 import { state } from '../store.js';
@@ -31,7 +32,23 @@ export function backBody(v) {
   return `<div class="back-word"><div><span class="he" lang="he">${esc(v.h)}</span><span class="tr">${esc(v.t)}</span></div>${canSpeak() ? `<button class="speak" type="button" data-speak aria-label="Pronounce">${ICON.speak}</button>` : '<span></span>'}</div>
     <p class="back-gloss">${esc(v.gl)}</p>
     <div class="back-meta"><span class="tag">${esc(POS_LABEL[v.p] || v.p)}</span><span class="tag num">${fmtN(v.f)}× in the Bible</span>${v.a ? '<span class="tag">Aramaic</span>' : ''}${v.hm ? `<span class="tag">homonym ${['', 'II', 'III', 'IV'][v.hm] || v.hm + 1}</span>` : ''}${stems}</div>
-    ${exampleHTML(v)}`;
+    ${prefixNote(v)}${exampleHTML(v)}`;
+}
+
+// One-letter words are written joined to the next word.
+const PREFIX_EX = {
+  'וְ': ['וְהָאָרֶץ', 'wə-hā-ʾāreṣ', 'and the earth'],
+  'הַ': ['הַמֶּלֶךְ', 'ham-melek', 'the king'],
+  'לְ': ['לְדָוִד', 'lə-dāwid', 'to / of David'],
+  'בְּ': ['בְּרֵאשִׁית', 'bə-rēʾšît', 'in the beginning'],
+  'כְּ': ['כְּאִישׁ', 'kə-ʾîš', 'like a man'],
+  'הֲ': ['הֲלוֹא', 'hă-lôʾ', 'is it not?'],
+};
+function prefixNote(v) {
+  const x = PREFIX_EX[v.h];
+  if (!x) return '';
+  return `<div class="prefix-note"><b>A ${term('prefix', 'prefix')}</b> — never written alone; it joins the next word:
+    <span class="he" lang="he">${esc(x[0])}</span> <span class="tr">${esc(x[1])}</span> “${esc(x[2])}”.</div>`;
 }
 
 export function back(v) {

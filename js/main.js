@@ -5,14 +5,20 @@ import * as quiz from './views/quiz.js';
 import * as stems from './views/stems.js';
 import * as suffixes from './views/suffixes.js';
 import * as progress from './views/progress.js';
+import * as start from './views/start.js';
+import './glossary.js';
 
-const VIEWS = { study, quiz, stems, suffixes, progress };
+const VIEWS = { start, study, quiz, stems, suffixes, progress };
 const view = document.getElementById('view');
 let current = null;
 
 function route() {
-  const [, tab = 'study', ...rest] = (location.hash || '#/study').split('/');
+  if (!location.hash || location.hash === '#/' || location.hash === '#') {
+    history.replaceState(null, '', !state.onboarded ? '#/start/welcome' : state.level === 'new' ? '#/start' : '#/study');
+  }
+  const [, tab = 'study', ...rest] = location.hash.split('/');
   const v = VIEWS[tab] ? tab : 'study';
+  document.body.classList.toggle('no-tabs', tab === 'start' && rest[0] === 'welcome');
   document.querySelectorAll('.tabbar a').forEach(a => a.dataset.tab === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   current?.cleanup?.();
   current = VIEWS[v];
@@ -39,6 +45,8 @@ export function applyTheme() {
     view.innerHTML = `<div class="boot"><p class="boot-text">Could not load the word list.<br><small>${String(e.message).replace(/</g, '&lt;')}</small></p><button class="btn" onclick="location.reload()">Try again</button></div>`;
     return;
   }
+  // people who were already studying before the welcome screen existed
+  if (!state.onboarded && Object.keys(state.cards).length) { state.onboarded = true; state.level = 'grammar'; }
   applyTheme();
   route.first = true;
   addEventListener('hashchange', route);

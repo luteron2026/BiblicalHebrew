@@ -2,6 +2,8 @@
 
 A free Biblical Hebrew study app that runs entirely in the browser and installs on your phone. No accounts, no paywall, works offline.
 
+- **Starts from zero if you need it**: a first-launch choice (brand new / can read / studied), a *Start* tab with a learning path, and a 12-lesson course on the alphabet, vowels, shewa and dagesh with drills, ending in reading real words. Beginners get transliteration on cards and meet the one-letter prefixes (וְ הַ לְ בְּ) after their first 60 words.
+- **Plain-English grammar**: short primers on the Stems and Suffixes pages and a glossary — tap any dotted term (root, Qal, PGN, wayyiqtol…) for a definition.
 - **9,230 vocabulary cards**: every lexeme in the Hebrew Bible (8,522 Hebrew + 708 Aramaic), with gloss, transliteration, part of speech, frequency, attested verb stems, and an example verse in Hebrew and English.
 - **Spaced repetition**: rate each card Again / Hard / Good / Easy and it comes back on an Anki-style schedule. New words are introduced most-frequent first.
 - **Browse mode**: filter by part of speech, frequency band and language, search in Hebrew (with or without vowels), transliteration or English, shuffle, mark words as known.
@@ -14,7 +16,7 @@ A free Biblical Hebrew study app that runs entirely in the browser and installs 
 - **Verb stems**: full strong-verb paradigms for Qal, Niphal, Piel, Pual, Hiphil, Hophal, Hithpael with diagnostics, a principal-parts overview, and 10 weak-verb classes (I-Guttural, III-He, Hollow, Geminate…) built from the most frequent forms actually attested in the Bible.
 - **Suffix charts**: singular, plural and feminine nouns, the object marker, and 10 prepositions, plus the independent pronouns.
 - **Progress**: how much of the Hebrew Bible's text you can recognise, an activity heatmap, reviews per day, and quiz bests.
-- **Extras**: pronunciation via your device's Hebrew voice, light/dark themes, a daily reminder you add to your calendar, and export/import of progress to move between devices.
+- **Extras**: pronunciation via your device's Hebrew voice (built in on iPhone; on Android install a Hebrew text-to-speech voice; turn off silent mode on iPhone), light/dark themes, a daily reminder you add to your calendar, and export/import of progress to move between devices.
 
 ## Publish it with GitHub Pages
 
@@ -51,7 +53,9 @@ js/                   ES modules — no build step
   store.js            localStorage state, export/import
   srs.js              spaced-repetition scheduler
   data.js             data loading, filters, search
-  views/              study, quiz, stems, suffixes, progress
+  course.js           alphabet & vowel lessons
+  glossary.js         grammar glossary and primers
+  views/              start, study, quiz, stems, suffixes, progress
 data/                 generated JSON (see below)
 fonts/                self-hosted Frank Ruhl Libre, Noto Serif Hebrew, EB Garamond, Inter (OFL)
 sw.js                 service worker for offline use
