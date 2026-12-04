@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblical Hebrew</title>
+<meta name="description" content="Free Biblical Hebrew flashcards with spaced repetition, verb stems, suffix charts and parsing quizzes.">
+<meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hebrew">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/FrankRuhlLibre-normal-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // apply saved theme before first paint
+  try { const t = JSON.parse(localStorage.getItem('bh.v1') || '{}').settings?.theme; if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app">
+  <main id="view" tabindex="-1">
+    <div class="boot">
+      <div class="boot-mark" aria-hidden="true">א</div>
+      <p class="boot-text">Loading 9,230 words…</p>
+      <div class="boot-bar"><span id="boot-progress"></span></div>
+    </div>
+  </main>
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#/study" data-tab="study"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M8 2.5h8"/><path d="M9 11.5h6M10 15h4"/></svg><span>Study</span></a>
+    <a href="#/quiz" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg><span>Quizzes</span></a>
+    <a href="#/stems" data-tab="stems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-6-2.5-6-6 3.5 0 6 2 6 6Z"/><path d="M12 10c0-3.5 2.2-6 6-6 0 3.6-2.4 6-6 6Z"/><path d="M8 21h8"/></svg><span>Stems</span></a>
+    <a href="#/suffixes" data-tab="suffixes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.3h17M3.5 14.6h17M10 4v16"/></svg><span>Suffixes</span></a>
+    <a href="#/progress" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

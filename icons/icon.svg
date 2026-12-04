@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#11141b"/>
+  <rect x="96" y="76" width="320" height="360" rx="34" fill="#f5ecda"/>
+  <g stroke="#7a5a2a" stroke-opacity=".16" stroke-width="3">
+    <path d="M96 150h320M96 196h320M96 242h320M96 288h320M96 334h320M96 380h320"/>
+  </g>
+  <path d="M140 210h232" stroke="#8a6514" stroke-opacity=".55" stroke-width="5"/>
+  <text x="256" y="368" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="250" fill="#1e1912">א</text>
+</svg>
