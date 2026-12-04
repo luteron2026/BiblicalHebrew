@@ -1,9 +1,9 @@
 // Offline support: precache the app shell and data; serve cache-first, refresh in background.
-const VERSION = 'bh-v1';
+const VERSION = 'bh-v2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'fonts/fonts.css', 'manifest.webmanifest',
-  'js/main.js', 'js/store.js', 'js/srs.js', 'js/data.js', 'js/ui.js', 'js/speech.js',
-  'js/views/study.js', 'js/views/word.js', 'js/views/quiz.js', 'js/views/stems.js', 'js/views/suffixes.js', 'js/views/progress.js',
+  'js/main.js', 'js/store.js', 'js/course.js', 'js/glossary.js', 'js/srs.js', 'js/data.js', 'js/ui.js', 'js/speech.js',
+  'js/views/start.js', 'js/views/study.js', 'js/views/word.js', 'js/views/quiz.js', 'js/views/stems.js', 'js/views/suffixes.js', 'js/views/progress.js',
   'data/vocab.json', 'data/grammar.json', 'data/meta.json',
   'fonts/FrankRuhlLibre-normal-hebrew.woff2', 'fonts/NotoSerifHebrew-normal-hebrew.woff2',
   'fonts/EBGaramond-normal-latin.woff2', 'fonts/EBGaramond-normal-latin-ext.woff2', 'fonts/EBGaramond-italic-latin.woff2', 'fonts/EBGaramond-italic-latin-ext.woff2',

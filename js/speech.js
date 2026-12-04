@@ -17,12 +17,15 @@ export const canSpeak = () => state.settings.audio && 'speechSynthesis' in windo
 
 export function speak(text) {
   if (!('speechSynthesis' in window)) return false;
-  speechSynthesis.cancel();
+  // Safari can drop an utterance queued straight after cancel(), so only cancel when something is playing.
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   // Remove maqaf and our markers; keep niqqud — TTS engines use it when present.
   const u = new SpeechSynthesisUtterance(text.replace(/[{}]/g, '').replace(/־/g, ' '));
   u.lang = 'he-IL';
   if (voice || findVoice()) u.voice = voice;
   u.rate = 0.8;
   speechSynthesis.speak(u);
-  return !!voice;
+  // iOS often reports an empty voice list until after the first utterance; lang="he-IL" still picks
+  // the built-in Hebrew voice. Only report "no voice" when the list has loaded and has no Hebrew in it.
+  return !!voice || speechSynthesis.getVoices().length === 0;
 }

@@ -2,6 +2,7 @@ import { D } from '../data.js';
 import { state, save } from '../store.js';
 import { esc, heInline } from '../ui.js';
 import { speak } from '../speech.js';
+import { primer, wirePrimer, SUFFIX_PRIMER } from '../glossary.js';
 
 // generic suffix shapes, shown on a dotted circle
 const KEY_SG = { '1cs': '◌ִי', '2ms': '◌ְךָ', '2fs': '◌ֵךְ', '3ms': '◌וֹ', '3fs': '◌ָהּ', '1cp': '◌ֵנוּ', '2mp': '◌ְכֶם', '2fp': '◌ְכֶן', '3mp': '◌ָם', '3fp': '◌ָן' };
@@ -13,11 +14,13 @@ export function render(root) {
   let cur = state.suffixView || 'sg';
   const charts = D.grammar.suffixes;
   root.innerHTML = `<header class="page-head"><div><h1>Suffix charts</h1><p>Pronominal suffixes on nouns & prepositions</p></div></header>
+    ${primer('suffixPrimer', 'What are suffixes? Read this first', SUFFIX_PRIMER())}
     <div class="chips" id="sx-chips">
       ${charts.map(c => `<button class="chip" data-c="${c.id}" aria-pressed="${cur === c.id}">${/[֐-׿]/.test(c.name) && !/\(/.test(c.name) ? `<span class="he">${esc(c.name)}</span> <span class="muted">${esc(c.gloss)}</span>` : heInline(c.name)}</button>`).join('')}
       <button class="chip" data-c="pron" aria-pressed="${cur === 'pron'}">Pronouns</button>
     </div>
     <div id="sx"></div>`;
+  wirePrimer(root);
   const sx = root.querySelector('#sx');
   root.querySelector('#sx-chips').onclick = e => {
     const b = e.target.closest('[data-c]'); if (!b) return;

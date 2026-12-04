@@ -2,6 +2,7 @@ import { D, loadWeak, STEM_LABEL, CONJ_LABEL, STEMS7 } from '../data.js';
 import { state, save } from '../store.js';
 import { esc, heInline, select } from '../ui.js';
 import { speak } from '../speech.js';
+import { primer, wirePrimer, STEMS_PRIMER, term } from '../glossary.js';
 
 const ORDER = ['perf', 'impf', 'wayq', 'impv', 'infc', 'infa', 'ptca', 'ptcp'];
 const CONJ_TITLE = {
@@ -13,12 +14,14 @@ const ROW_ORDER = ['3ms', '3fs', '2ms', '2fs', '1cs', '3cp', '3mp', '3fp', '2mp'
 export function render(root) {
   const v = (state.stemsView ||= { stem: 'qal', cls: 'strong' });
   root.innerHTML = `<header class="page-head"><div><h1>Verb stems</h1><p>Paradigms & diagnostics for the seven binyanim</p></div></header>
+    ${primer('stemsPrimer', 'New to Hebrew verbs? Read this first', STEMS_PRIMER())}
     <div class="chips" id="stem-chips" role="tablist">
       <button class="chip" data-s="overview" aria-pressed="${v.stem === 'overview'}">Overview</button>
       ${STEMS7.map(s => { const g = D.grammar.stems.find(x => x.id === s); return `<button class="chip" data-s="${s}" aria-pressed="${v.stem === s}">${g.name} <span class="he">${esc(g.he)}</span></button>`; }).join('')}
     </div>
     <div class="field" style="margin-top:8px"><label for="cls">Verb class</label><div id="clsWrap"></div></div>
     <div id="sv"></div>`;
+  wirePrimer(root);
   const sv = root.querySelector('#sv');
   const clsWrap = root.querySelector('#clsWrap');
 
@@ -55,7 +58,7 @@ export function render(root) {
     if (v.stem === 'overview') return drawOverview(map, weak);
     const g = D.grammar.stems.find(x => x.id === v.stem);
     const conj = map[v.stem];
-    let html = `<section class="stem-hero"><h2>${g.name}</h2><span class="he" lang="he">${esc(g.he)}</span><p>${esc(g.desc)}</p><span class="voice">${esc(g.voice)}</span></section>
+    let html = `<section class="stem-hero"><h2>${g.name}</h2><span class="he" lang="he">${esc(g.he)}</span><p>${esc(g.desc)}</p><span class="voice">${esc(g.voice)}</span> ${term(g.id, 'In plain English')}</section>
       <div class="panel"><h2 class="section-title" style="margin:0 0 10px">Diagnostics</h2><ul class="diag">${g.diag.map(d => `<li><span>${heInline(d)}</span></li>`).join('')}</ul></div>`;
     if (weak) html += `<p class="note">Showing the most frequent attested form of <span class="he">${esc(weak.lemma)}</span> in each slot, from the Hebrew Bible. Counts show how often that slot occurs; — means unattested for this root.</p>`;
     if (!conj) {

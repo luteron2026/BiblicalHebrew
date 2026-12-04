@@ -6,6 +6,7 @@ import { fmtN } from './word.js';
 import { streakDays } from './study.js';
 import { applyTheme } from '../main.js';
 import { speak } from '../speech.js';
+import { setLevel } from './start.js';
 
 export function render(root) {
   const heb = D.vocab.filter(v => !v.a);
@@ -58,6 +59,8 @@ export function render(root) {
 
     <h2 class="section-title">Settings</h2>
     <div class="settings">
+      <div class="set-row stack"><h3>Your level</h3><p>Sets transliteration and when one-letter prefixes appear. Your progress is kept.</p>${seg('s-level', [['new', 'New'], ['reader', 'Can read'], ['grammar', 'Studied']], state.level || 'grammar')}</div>
+      <div class="set-row"><h3>Transliteration</h3><span class="switch"><input type="checkbox" id="s-tr" ${state.settings.showTranslit ? 'checked' : ''} aria-label="Show transliteration on cards"><span></span></span><p>Show English letters under the Hebrew on cards</p></div>
       <div class="set-row"><h3>Appearance</h3>${seg('s-theme', [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], state.settings.theme)}<p>Night ink or paper</p></div>
       <div class="set-row"><h3>New words per day</h3>${select('s-new', [5, 10, 15, 20, 30, 50].map(n => [String(n), String(n)]), String(state.settings.newPerDay), 'New words per day')}<p>Introduced in frequency order</p></div>
       <div class="set-row"><h3>Pronunciation audio</h3><span class="switch"><input type="checkbox" id="s-audio" ${state.settings.audio ? 'checked' : ''} aria-label="Pronunciation audio"><span></span></span><p>Uses your device’s Hebrew voice (modern pronunciation). <a href="#" id="s-test">Test</a></p></div>
@@ -71,10 +74,12 @@ export function render(root) {
       <p>Vocabulary, glosses, frequencies and verb parsing come from the <a href="https://github.com/ETCBC/bhsa" target="_blank" rel="noopener">BHSA</a> (Biblia Hebraica Stuttgartensia Amstelodamensis, ETCBC, CC BY-NC 4.0). English verses: <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a> (public domain). Transliteration is generated automatically and may contain small errors.</p>
     </div>`;
 
+  onSeg(root, 's-level', v => { setLevel(v); toast(v === 'new' ? 'Beginner mode — see the Start tab' : 'Saved'); render(root); });
+  root.querySelector('#s-tr').onchange = e => { state.settings.showTranslit = e.target.checked; save(); };
   onSeg(root, 's-theme', v => { state.settings.theme = v; save(); applyTheme(); });
   root.querySelector('#s-new').onchange = e => { state.settings.newPerDay = +e.target.value; save(); toast('Saved'); };
   root.querySelector('#s-audio').onchange = e => { state.settings.audio = e.target.checked; save(); };
-  root.querySelector('#s-test').onclick = e => { e.preventDefault(); if (!speak('שָׁלוֹם')) toast('No Hebrew voice found on this device.'); };
+  root.querySelector('#s-test').onclick = e => { e.preventDefault(); if (!speak('שָׁלוֹם')) toast('No Hebrew voice on this device — add one in your system’s text-to-speech settings.', 4000); };
   root.querySelector('#s-time').onchange = e => { state.settings.reminderTime = e.target.value; save(); };
   root.querySelector('#s-cal').onclick = () => downloadICS(state.settings.reminderTime);
   root.querySelector('#s-exp').onclick = () => {

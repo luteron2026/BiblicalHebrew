@@ -3,6 +3,7 @@ import { state, save } from '../store.js';
 import { esc, ICON, select, seg, onSeg, heInline } from '../ui.js';
 import { fmtN } from './word.js';
 import { speak, canSpeak } from '../speech.js';
+import { term } from '../glossary.js';
 
 let keyHandler = null;
 export function cleanup() { if (keyHandler) removeEventListener('keydown', keyHandler); keyHandler = null; }
@@ -248,10 +249,10 @@ async function runParse(root, q) {
     pz.innerHTML = `<div class="quiz-progress"><span style="width:${idx / N * 100}%"></span></div>
       <div class="prompt"><div class="q-label">Verb ${idx + 1} of ${N}</div><div class="q-he" lang="he">${esc(f.w)}</div><div class="q-sub">${esc(f.ref)}</div></div>
       <div class="parse-grid">
-        ${grp('root', 'Root', f._roots, r => `<span class="he">${esc(r)}</span>`)}
-        ${grp('stem', 'Stem', STEMS7, s => STEM_LABEL[s])}
-        ${grp('conj', 'Conjugation', CONJ_OPTS, c => CONJ_SHORT[c])}
-        <div><div class="label"><span>Person · gender · number</span><span class="res" data-res="pgn"></span></div>
+        ${grp('root', `Root ${term('root', '?')}`, f._roots, r => `<span class="he">${esc(r)}</span>`)}
+        ${grp('stem', `Stem ${term('stem', '?')}`, STEMS7, s => STEM_LABEL[s])}
+        ${grp('conj', `Conjugation ${term('conjugation', '?')}`, CONJ_OPTS, c => CONJ_SHORT[c])}
+        <div><div class="label"><span>Person · gender · number ${term('pgn', '?')}</span><span class="res" data-res="pgn"></span></div>
           <div class="opts" data-k="p">${['1', '2', '3', '-'].map(o => `<button class="opt" data-v="${o}">${o === '-' ? 'none' : o}</button>`).join('')}</div>
           <div class="opts" data-k="g" style="margin-top:6px">${['m', 'f', 'c', '-'].map(o => `<button class="opt" data-v="${o}">${{ m: 'masc', f: 'fem', c: 'common', '-': 'none' }[o]}</button>`).join('')}</div>
           <div class="opts" data-k="n" style="margin-top:6px">${['s', 'p', '-'].map(o => `<button class="opt" data-v="${o}">${{ s: 'sing', p: 'plural', '-': 'none' }[o]}</button>`).join('')}</div>

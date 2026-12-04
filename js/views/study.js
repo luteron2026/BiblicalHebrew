@@ -1,4 +1,4 @@
-import { D, filterVocab, search, shuffle, POS_OPTIONS, BAND_OPTIONS } from '../data.js';
+import { D, filterVocab, search, shuffle, bare, POS_OPTIONS, BAND_OPTIONS } from '../data.js';
 import { state, save, today } from '../store.js';
 import { buildQueue, answer, preview, fmtDelay, markKnown, unmark, status } from '../srs.js';
 import { esc, ICON, sheet, select, seg, onSeg, toast } from '../ui.js';
@@ -32,8 +32,13 @@ export function streakDays() {
 
 export function deckIds() {
   const s = state.settings;
-  return filterVocab({ pos: s.deckPos, lang: s.deckLang, band: 'all', names: s.includeNames }).map(v => v.i);
+  const list = filterVocab({ pos: s.deckPos, lang: s.deckLang, band: 'all', names: s.includeNames });
+  if (!s.prefixesLater) return list.map(v => v.i);
+  // Beginners: one-letter prefixes (וְ הַ לְ בְּ כְּ הֲ) are hard to grasp as "words" — introduce them after 60 others.
+  const pre = list.filter(isPrefix), rest = list.filter(v => !isPrefix(v));
+  return [...rest.slice(0, 60), ...pre, ...rest.slice(60)].map(v => v.i);
 }
+const isPrefix = v => bare(v.h).length === 1;
 
 /* ------------------------------------------------------------------ review */
 function renderReview(root) {
