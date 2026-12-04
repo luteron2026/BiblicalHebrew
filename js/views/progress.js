@@ -5,7 +5,7 @@ import { esc, toast, seg, onSeg, select, sheet } from '../ui.js';
 import { fmtN } from './word.js';
 import { streakDays } from './study.js';
 import { applyTheme } from '../main.js';
-import { speak } from '../speech.js';
+import { speak, voiceStatus, voiceLabel, setVoice, showVoiceHelp, onVoicesChanged } from '../speech.js';
 import { setLevel } from './start.js';
 
 export function render(root) {
@@ -63,7 +63,8 @@ export function render(root) {
       <div class="set-row"><h3>Transliteration</h3><span class="switch"><input type="checkbox" id="s-tr" ${state.settings.showTranslit ? 'checked' : ''} aria-label="Show transliteration on cards"><span></span></span><p>Show English letters under the Hebrew on cards</p></div>
       <div class="set-row"><h3>Appearance</h3>${seg('s-theme', [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], state.settings.theme)}<p>Night ink or paper</p></div>
       <div class="set-row"><h3>New words per day</h3>${select('s-new', [5, 10, 15, 20, 30, 50].map(n => [String(n), String(n)]), String(state.settings.newPerDay), 'New words per day')}<p>Introduced in frequency order</p></div>
-      <div class="set-row"><h3>Pronunciation audio</h3><span class="switch"><input type="checkbox" id="s-audio" ${state.settings.audio ? 'checked' : ''} aria-label="Pronunciation audio"><span></span></span><p>Uses your device’s Hebrew voice (modern pronunciation). <a href="#" id="s-test">Test</a></p></div>
+      <div class="set-row"><h3>Pronunciation audio</h3><span class="switch"><input type="checkbox" id="s-audio" ${state.settings.audio ? 'checked' : ''} aria-label="Pronunciation audio"><span></span></span><p><span id="s-voice-text"></span> <a href="#" id="s-test">Test</a></p></div>
+      <div class="set-row" id="s-voice-row" hidden></div>
       <div class="set-row stack"><h3>Daily reminder</h3><p>Adds a repeating event to your calendar app</p><div class="row"><input class="input" type="time" id="s-time" value="${esc(state.settings.reminderTime)}" aria-label="Reminder time" style="width:118px"><button class="btn small" id="s-cal">Add to calendar</button></div></div>
       <div class="set-row stack"><h3>Back up progress</h3><p>Move your progress to another device, or keep a backup</p><div class="row"><button class="btn small" id="s-exp">Export</button><button class="btn small" id="s-imp">Import</button></div></div>
       <div class="set-row"><h3>Reset</h3><button class="btn small danger" id="s-reset">Reset all</button><p>Erase cards, history and quiz bests</p></div>
@@ -79,7 +80,21 @@ export function render(root) {
   onSeg(root, 's-theme', v => { state.settings.theme = v; save(); applyTheme(); });
   root.querySelector('#s-new').onchange = e => { state.settings.newPerDay = +e.target.value; save(); toast('Saved'); };
   root.querySelector('#s-audio').onchange = e => { state.settings.audio = e.target.checked; save(); };
-  root.querySelector('#s-test').onclick = e => { e.preventDefault(); if (!speak('שָׁלוֹם')) toast('No Hebrew voice on this device — add one in your system’s text-to-speech settings.', 4000); };
+  root.querySelector('#s-test').onclick = e => { e.preventDefault(); speak('שָׁלוֹם'); };
+  const showVoice = () => {
+    const vt = root.querySelector('#s-voice-text'), row = root.querySelector('#s-voice-row');
+    if (!vt) return off();
+    const st = voiceStatus();
+    vt.innerHTML = st.voices.length ? 'Modern Israeli pronunciation.' : `${esc(st.text)} <a href="#" id="s-vhelp">How to add one</a> ·`;
+    root.querySelector('#s-vhelp')?.addEventListener('click', e => { e.preventDefault(); showVoiceHelp(); });
+    row.hidden = !st.voices.length;
+    if (!st.voices.length) return;
+    row.innerHTML = `<h3>Voice</h3>${st.voices.length > 1 ? select('s-voice', st.voices.map(v => [v.name, voiceLabel(v)]), st.current?.name, 'Hebrew voice') : `<span class="muted" style="grid-row:span 2">${esc(voiceLabel(st.current))}</span>`}<p>Hebrew voices on this device</p>`;
+    const sel = row.querySelector('#s-voice');
+    if (sel) sel.onchange = () => { setVoice(sel.value); speak('שָׁלוֹם'); };
+  };
+  const off = onVoicesChanged(showVoice);
+  showVoice();
   root.querySelector('#s-time').onchange = e => { state.settings.reminderTime = e.target.value; save(); };
   root.querySelector('#s-cal').onclick = () => downloadICS(state.settings.reminderTime);
   root.querySelector('#s-exp').onclick = () => {

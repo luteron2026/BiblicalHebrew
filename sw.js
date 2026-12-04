@@ -1,5 +1,5 @@
 // Offline support: precache the app shell and data; serve cache-first, refresh in background.
-const VERSION = 'bh-v2';
+const VERSION = 'bh-v3';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'fonts/fonts.css', 'manifest.webmanifest',
   'js/main.js', 'js/store.js', 'js/course.js', 'js/glossary.js', 'js/srs.js', 'js/data.js', 'js/ui.js', 'js/speech.js',

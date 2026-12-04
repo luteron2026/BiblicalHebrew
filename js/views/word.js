@@ -60,14 +60,9 @@ export function back(v) {
 export function wire(root, v) {
   root.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
-    if (!speak(v.h)) toastNoVoice();
+    speak(v.h);
   }));
   const pend = root.querySelector('[data-ex-pending]');
   if (pend) loadExamples().then(() => { if (pend.isConnected) pend.outerHTML = exampleHTML(v); }).catch(() => pend.remove());
 }
 
-let warned = false;
-function toastNoVoice() {
-  if (warned) return; warned = true;
-  import('../ui.js').then(({ toast }) => toast('No Hebrew voice installed — add one in your device’s speech settings.', 3500));
-}
