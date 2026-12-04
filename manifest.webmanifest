@@ -1,0 +1,17 @@
+{
+  "name": "Biblical Hebrew",
+  "short_name": "Hebrew",
+  "description": "Biblical Hebrew vocabulary with spaced repetition, verb stems, suffix charts and parsing quizzes.",
+  "start_url": "./#/study",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11141b",
+  "theme_color": "#11141b",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
